@@ -1,0 +1,3 @@
+- Command-line PHP tool
+- Neemt twee nummers als arguments
+- Geeft de som van de arguments terug
