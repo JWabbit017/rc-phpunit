@@ -1,0 +1,14 @@
+{
+    "name": "user/02",
+    "autoload": {
+        "psr-4": {
+            "\\Source\\": "src/"
+        }
+    },
+    "scripts": {
+        "phpunit": "./vendor/bin/phpunit"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.2"
+    }
+}

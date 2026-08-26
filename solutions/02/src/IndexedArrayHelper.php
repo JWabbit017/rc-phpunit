@@ -14,7 +14,7 @@ class IndexedArrayHelper
   /**
    * @param int[] $array
    */
-  public static function median(array $array): int
+  public static function median(array $array): int|float
   {
     if (static::isEmpty($array))
     {
@@ -38,7 +38,7 @@ class IndexedArrayHelper
 
     if ($lenIsEven)
     {
-      return ($array[$middle] + $array[$middle + 1]);
+      return ($array[$middle - 1] + $array[$middle]) / 2;
     }
     else
     {

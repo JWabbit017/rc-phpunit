@@ -1,5 +1,7 @@
 <?php declare(strict_types=1);
 
+namespace Source;
+
 use TypeError;
 
 class IndexedArrayHelper
@@ -12,7 +14,7 @@ class IndexedArrayHelper
   /**
    * @param int[] $array
    */
-  public static function median(array $array): int
+  public static function median(array $array): int|float
   {
     if (static::isEmpty($array))
     {
@@ -36,7 +38,7 @@ class IndexedArrayHelper
 
     if ($lenIsEven)
     {
-      return ($array[$middle] + $array[$middle + 1]);
+      return ($array[$middle - 1] + $array[$middle]) / 2;
     }
     else
     {
@@ -46,14 +48,14 @@ class IndexedArrayHelper
 
   public static function getFirstOfType(array $array, string $type): mixed
   {
-    array_map(function ($value) use ($type) {
-        if (gettype($value) === $type)
-        {
-          return $value;
-        }
-      },
-      $array
-    );
+    // Not using array_map because we want to exit the function from within the loop
+    foreach ($array as $item)
+    {
+      if (gettype($item) === $type)
+      {
+        return $item;
+      }
+    }
 
     return null;
   }
