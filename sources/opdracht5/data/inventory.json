@@ -1,0 +1,13 @@
+{
+  "fruta": {
+    "manzana": 38,
+    "naranja": 21,
+    "tomate": 63
+  },
+  "verdura": {
+    "pepino": 53,
+    "lechuga": 44,
+    "ajo": 90,
+    "cebolla": 86
+  }
+}

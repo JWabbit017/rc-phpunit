@@ -1,0 +1,19 @@
+{
+  "name": "opdracht5",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "npx akriunit tests/js",
+    "build": "sass src/scss/main.scss src/css/main.css --style=compressed"
+  },
+  "devDependencies": {
+    "akriunit": "^2.0.0"
+  }
+}
