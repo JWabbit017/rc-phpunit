@@ -1,5 +1,9 @@
 {
     "name": "user/04",
+    "scripts": {
+        "test": "./vendor/bin/phpunit",
+        "gamble": "php ./src/cli.php"
+    },
     "require-dev": {
         "phpunit/phpunit": "13.2"
     },
@@ -8,11 +12,5 @@
             "Source\\": "src/"
         }
     },
-    "authors": [
-        {
-            "name": "Raiyen \"JM\" Janszen",
-            "email": "janszen@galactis-group.com"
-        }
-    ],
     "require": {}
 }
