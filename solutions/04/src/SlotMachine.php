@@ -6,8 +6,8 @@ class SlotMachine
 {
   protected static int $row_length = 4;
   protected static int $col_length = 24;
-  protected static int $rollover = 6;
-  protected static int $rollover_time = 550000;
+  protected static int $rollover_time = 150000;
+  protected static int $rollover = 3;
 
   // Symbol => value on roll
   static array $symbols = [
@@ -23,14 +23,22 @@ class SlotMachine
     'MMMM' => ['value' => 1000, 'name' => 'Jackpot!'],
     '@$%M' => ['value' => 250, 'name' => 'High Straight!'],
     '#&@$' => ['value' => 100, 'name' => 'Low Straight!'],
-    'MMM#' => ['value' => 50, 'name' => 'Having fun?']
+    'MMM#' => ['value' => 110, 'name' => 'Having fun?'],
+    'MMM&' => ['value' => 120, 'name' => 'Having fun?'],
+    'MMM@' => ['value' => 130, 'name' => 'Having fun?'],
+    'MMM$' => ['value' => 140, 'name' => 'Having fun?'],
+    'MMM%' => ['value' => 150, 'name' => 'Having fun?']
   ];
 
-  public static function run(): void
-  { 
+  public static function run(?int $seed = null): void
+  {
     $roll = static::roll();
 
-    static::printRollResult($roll);
+    $row = static::getSeededRow($roll, $seed);
+
+    $winnings = static::getWinnings($row);
+
+    static::printResult($row, $winnings);
   }
 
   protected static function roll(): string
@@ -53,6 +61,48 @@ class SlotMachine
     return $display;
   }
 
+  protected static function getFirstPatternMatch(string $row): ?string
+  {
+    preg_match_all('/(.)\1+/', $row, $matches);
+
+    return $matches[0][0] ?? null;
+  }
+
+  protected static function calculatePatternValue(?string $match): int
+  {
+    if (is_null($match))
+    {
+      return 0;
+    }
+  
+    $winnings = 0;
+
+    $match_len = strlen($match);
+
+    for ($i = 0; $i < $match_len; $i++)
+    {
+      $winnings += static::$symbols[$match[0]];
+    }
+
+    $winnings *= $match_len;
+
+    return $winnings;
+  }
+
+  protected static function getWinningsName(?string $match, int $winnings): string
+  {
+    // Eliminates ($match = null) implicitly - if there are winnings there must have been a match 
+    // not ideal but the most elegant solution I could think of
+    if ($winnings === 0)
+    {
+      return 'Bad luck!';
+    }
+    
+    $match_len = strlen($match);
+
+    return "$match_len of a kind!";
+  }
+
   protected static function getWinnings(string $row): array
   {
     // Current winnings logic:
@@ -66,51 +116,77 @@ class SlotMachine
       return static::$combos[$row];
     }
   
-    preg_match_all('/(.)\1+/', $row, $matches);
+    $match = static::getFirstPatternMatch($row);
 
-    $longest_match = $matches[0][0] ?? null;
+    $winnings = static::calculatePatternValue($match);
 
-    if (is_null($longest_match))
-    {
-      return ['value' => 0, 'name' => 'Bad luck!'];
-    }
-
-    $winnings = 0;
-
-    for ($i = 0; $i < $match_len = strlen($longest_match); $i++)
-    {
-      $winnings += static::$symbols[$longest_match[0]];
-    }
-
-    $winnings *= $match_len;
-
-    $name = $winnings === 0 ? 'Bad luck!' : "$match_len of a kind";
-
-    return ['value' => $winnings, 'name' => $name];
+    return ['value' => $winnings, 'name' => static::getWinningsName($match, $winnings)];
   }
 
-  protected static function getMiddleRow(string $display): string
+  protected static function getMiddleRowIndex(): int
+  {
+    return (int)floor(static::$col_length / 2);
+  }
+
+  protected static function isValidSeed(?int $seed): bool
+  {
+    if (is_null($seed))
+    {
+      return false;
+    }
+
+    // Giving a buffer to ensure print rollover is within bounds
+    $within_bounds = $seed < (static::$col_length - static::$rollover) && $seed > static::$rollover;
+
+    if (!$within_bounds)
+    {
+      return false;
+    }
+
+    return true;
+  }
+
+  protected static function getSeededRow(string $display, ?int $seed): string
   {
     $rows = explode("\n", $display);
+  
+    if (static::isValidSeed($seed))
+    {
+      return $rows[$seed];
+    }
 
-    $middle = (int)floor(static::$col_length / 2);
+    $middle = static::getMiddleRowIndex();
 
     return $rows[$middle];
   }
 
-  protected static function printRollResult(string $display): void
+  protected static function printResult(string $row, array $winnings): void
   {
-    $middle_row = static::getMiddleRow($display);
+    echo "LET'S GO GAMBLING!\n\n";
+
+    usleep(static::$rollover_time * 4);
+  
+    $output = '';
 
     for ($i = 0; $i < static::$row_length; $i++)
     {
-      echo $middle_row[$i];
+      for ($j = static::$rollover; $j >= 0; $j--)
+      {
+        echo $output . $row[$i - $j] ?? $row[$i + $j] ?? $row[$i];
+
+        echo "\r";
+
+        usleep(static::$rollover_time);
+      }
+
+      $output .= $row[$i];
 
       usleep(static::$rollover_time);
     }
 
-    ['value' => $value, 'name' => $name] = static::getWinnings($middle_row);
+    // Array destructuring is definitely something JS does better than PHP, this is terrible :(
+    ['value' => $value, 'name' => $name] = $winnings;
 
-    echo "\nWinnings: $value\n$name";
+    echo "\n\nWinnings: $value\n$name";
   }
 }
