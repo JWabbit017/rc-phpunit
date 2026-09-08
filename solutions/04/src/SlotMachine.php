@@ -30,7 +30,7 @@ class SlotMachine
     'MMM%' => ['value' => 150, 'name' => 'Having fun?']
   ];
 
-  public static function run(?int $seed = null): void
+  public static function run(int $seed): void
   {
     $roll = static::roll();
 
@@ -128,25 +128,13 @@ class SlotMachine
     return (int)floor(static::$col_length / 2);
   }
 
-  protected static function isValidSeed(?int $seed): bool
+  protected static function isValidSeed(int $seed): bool
   {
-    if (is_null($seed))
-    {
-      return false;
-    }
-
     // Giving a buffer to ensure print rollover is within bounds
-    $within_bounds = $seed < (static::$col_length - static::$rollover) && $seed > static::$rollover;
-
-    if (!$within_bounds)
-    {
-      return false;
-    }
-
-    return true;
+    return $seed < (static::$col_length - static::$rollover) && $seed > static::$rollover;
   }
 
-  protected static function getSeededRow(string $display, ?int $seed): string
+  protected static function getSeededRow(string $display, int $seed): string
   {
     $rows = explode("\n", $display);
   

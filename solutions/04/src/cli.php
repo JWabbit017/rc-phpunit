@@ -4,11 +4,7 @@ require __DIR__.'/../vendor/autoload.php';
 
 use Source\SlotMachine;
 
-$seed = $argv[1] ?? null;
-
-if (is_string($seed))
-{
-  $seed = (int)$seed;
-}
+// elegant shorthand for piss off i want an int
+$seed = (int)($argv[1] ?? 99);
 
 SlotMachine::run($seed);
