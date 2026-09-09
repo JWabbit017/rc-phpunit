@@ -49,7 +49,6 @@ class SlotMachine
     {      
       for ($j = 0; $j < static::$row_length; $j++)
       {
-        // Gets the lowest value symbol that satisfies a random number
         $symbol = array_find_key(static::$symbols, function($symbol_value){return rand(1, 10) <= $symbol_value;});
         
         $display .= $symbol;
@@ -92,7 +91,7 @@ class SlotMachine
   protected static function getWinningsName(?string $match, int $winnings): string
   {
     // Eliminates ($match = null) implicitly - if there are winnings there must have been a match 
-    // not ideal but the most elegant solution I could think of
+    // not ideal but works
     if ($winnings === 0)
     {
       return 'Bad luck!';
