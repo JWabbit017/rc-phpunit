@@ -10,7 +10,7 @@ class SlotMachine
   protected static int $rollover = 3;
 
   // Symbol => value on roll
-  static array $symbols = [
+  protected static array $symbols = [
     '#' => 1,
     '&' => 2,
     '@' => 3,
@@ -19,7 +19,7 @@ class SlotMachine
     'M' => 10
   ];
 
-  static array $combos = [
+  protected static array $combos = [
     'MMMM' => ['value' => 1000, 'name' => 'Jackpot!'],
     '@$%M' => ['value' => 250, 'name' => 'High Straight!'],
     '#&@$' => ['value' => 100, 'name' => 'Low Straight!'],
@@ -43,21 +43,21 @@ class SlotMachine
 
   protected static function roll(): string
   {
-    $display = '';
+    $grid = '';
   
-    for ($i = 0; $i < static::$col_length; $i++)
+    for ($column = 0; $column < static::$col_length; $column++)
     {      
-      for ($j = 0; $j < static::$row_length; $j++)
+      for ($row = 0; $row < static::$row_length; $row++)
       {
         $symbol = array_find_key(static::$symbols, function($symbol_value){return rand(1, 10) <= $symbol_value;});
         
-        $display .= $symbol;
+        $grid .= $symbol;
       }
 
-      $display .= "\n";
+      $grid .= "\n";
     }
 
-    return $display;
+    return $grid;
   }
 
   protected static function getFirstPatternMatch(string $row): ?string
@@ -110,7 +110,7 @@ class SlotMachine
     // - 4 of the same symbol -> add value of all 4 to winnings, winnings multiplied by four
     // - Combo sequence -> value of string in static::$combos added to winnings
 
-    if (array_key_exists($row, static::$combos))
+    if (isset(static::$combos[$row]))
     {
       return static::$combos[$row];
     }
@@ -133,9 +133,9 @@ class SlotMachine
     return $seed < (static::$col_length - static::$rollover) && $seed > static::$rollover;
   }
 
-  protected static function getSeededRow(string $display, int $seed): string
+  protected static function getSeededRow(string $grid, int $seed): string
   {
-    $rows = explode("\n", $display);
+    $rows = explode("\n", $grid);
   
     if (static::isValidSeed($seed))
     {
@@ -171,7 +171,6 @@ class SlotMachine
       usleep(static::$rollover_time);
     }
 
-    // Array destructuring is definitely something JS does better than PHP, this is terrible :(
     ['value' => $value, 'name' => $name] = $winnings;
 
     echo "\n\nWinnings: $value\n$name";
