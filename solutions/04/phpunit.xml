@@ -6,4 +6,14 @@
             <directory>tests</directory>
         </testsuite>
     </testsuites>
+    <source>
+    <include>
+        <directory suffix=".php">src</directory>
+    </include>
+    </source>
+    <coverage>
+        <report>
+            <html outputDirectory="tests/reports" lowUpperBound="50" highLowerBound="90"/>
+        </report>
+    </coverage>
 </phpunit>

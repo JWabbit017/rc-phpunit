@@ -4,22 +4,22 @@ namespace Source;
 
 class SlotMachine 
 {
-  protected static int $row_length = 4;
-  protected static int $col_length = 24;
-  protected static int $rollover_time = 150000;
-  protected static int $rollover = 3;
+  protected const ROW_LENGTH = 4;
+  protected const COL_LENGTH = 24;
+  protected const ROLLOVER_TIME = 150000;
+  protected const ROLLOVER = 3;
 
   // Symbol => value on roll
-  static array $symbols = [
+  protected const SYMBOLS = [
     '#' => 1,
     '&' => 2,
     '@' => 3,
-    '$' => 4,
-    '%' => 5,
+    '$' => 5,
+    '%' => 7,
     'M' => 10
   ];
 
-  static array $combos = [
+  protected const COMBOS = [
     'MMMM' => ['value' => 1000, 'name' => 'Jackpot!'],
     '@$%M' => ['value' => 250, 'name' => 'High Straight!'],
     '#&@$' => ['value' => 100, 'name' => 'Low Straight!'],
@@ -43,21 +43,21 @@ class SlotMachine
 
   protected static function roll(): string
   {
-    $display = '';
+    $grid = '';
   
-    for ($i = 0; $i < static::$col_length; $i++)
+    for ($column = 0; $column < static::COL_LENGTH; $column++)
     {      
-      for ($j = 0; $j < static::$row_length; $j++)
+      for ($row = 0; $row < static::ROW_LENGTH; $row++)
       {
-        $symbol = array_find_key(static::$symbols, function($symbol_value){return rand(1, 10) <= $symbol_value;});
+        $symbol = array_find_key(static::SYMBOLS, function($symbol_value){return rand(1, 10) <= $symbol_value;});
         
-        $display .= $symbol;
+        $grid .= $symbol;
       }
 
-      $display .= "\n";
+      $grid .= "\n";
     }
 
-    return $display;
+    return $grid;
   }
 
   protected static function getFirstPatternMatch(string $row): ?string
@@ -80,7 +80,7 @@ class SlotMachine
 
     for ($i = 0; $i < $match_len; $i++)
     {
-      $winnings += static::$symbols[$match[0]];
+      $winnings += static::SYMBOLS[$match[0]];
     }
 
     $winnings *= $match_len;
@@ -110,9 +110,9 @@ class SlotMachine
     // - 4 of the same symbol -> add value of all 4 to winnings, winnings multiplied by four
     // - Combo sequence -> value of string in static::$combos added to winnings
 
-    if (array_key_exists($row, static::$combos))
+    if (isset(static::COMBOS[$row]))
     {
-      return static::$combos[$row];
+      return static::COMBOS[$row];
     }
   
     $match = static::getFirstPatternMatch($row);
@@ -124,18 +124,18 @@ class SlotMachine
 
   protected static function getMiddleRowIndex(): int
   {
-    return (int)floor(static::$col_length / 2);
+    return (int)floor(static::COL_LENGTH / 2);
   }
 
   protected static function isValidSeed(int $seed): bool
   {
     // Giving a buffer to ensure print rollover is within bounds
-    return $seed < (static::$col_length - static::$rollover) && $seed > static::$rollover;
+    return $seed < (static::COL_LENGTH - static::ROLLOVER) && $seed > static::ROLLOVER;
   }
 
-  protected static function getSeededRow(string $display, int $seed): string
+  protected static function getSeededRow(string $grid, int $seed): string
   {
-    $rows = explode("\n", $display);
+    $rows = explode("\n", $grid);
   
     if (static::isValidSeed($seed))
     {
@@ -151,27 +151,26 @@ class SlotMachine
   {
     echo "LET'S GO GAMBLING!\n\n";
 
-    usleep(static::$rollover_time * 4);
+    usleep(static::ROLLOVER_TIME * 4);
   
     $output = '';
 
-    for ($i = 0; $i < static::$row_length; $i++)
+    for ($char = 0; $char < static::ROW_LENGTH; $char++)
     {
-      for ($j = static::$rollover; $j >= 0; $j--)
+      for ($rollover = static::ROLLOVER; $rollover >= 0; $rollover--)
       {
-        echo $output . $row[$i - $j] ?? $row[$i + $j] ?? $row[$i];
+        echo $output . ($row[$char - $rollover] ?? $row[$char + $rollover] ?? $row[$char]);
 
         echo "\r";
 
-        usleep(static::$rollover_time);
+        usleep(static::ROLLOVER_TIME);
       }
 
-      $output .= $row[$i];
+      $output .= $row[$char];
 
-      usleep(static::$rollover_time);
+      usleep(static::ROLLOVER_TIME);
     }
 
-    // Array destructuring is definitely something JS does better than PHP, this is terrible :(
     ['value' => $value, 'name' => $name] = $winnings;
 
     echo "\n\nWinnings: $value\n$name";
