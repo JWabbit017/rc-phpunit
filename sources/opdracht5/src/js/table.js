@@ -12,8 +12,17 @@ export class Table {
     }
   }
 
-  async setData(filter = null) {
-    const body = {"filter": filter ?? "all"};
+  async postTable(filter = "", instock = "") {
+    await this.setData(filter, instock);
+    
+    const html = this.generateHtmlTable();
+
+    this.appendTable(html);
+  }
+
+  async setData(filter = "", instock = "") {
+    // Note: instock is a filter to only return an item if we have more than 0 supply
+    const body = {"filter": filter, "instock": instock === "on"};
     
     const response = await fetch('./src/php/inventory_api.php', {"method": "POST", "body": body});
 
@@ -22,21 +31,15 @@ export class Table {
     this.data = data;
   }
 
-  async postTable(filter = null) {
-    await this.setData(filter);
-    
-    const html = this.generateHtmlTable();
-
-    this.appendTable(html);
-  }
-
   generateHtmlTable() {
-    const table = "<tr><th>Cultivo</th><th>Cantidad</th></tr>";
+    const table = "<tr><th>Cultivo</th><th>Surtir</th><th>Precio</th></tr>";
 
     for (const item in this.data) {
       const value = this.data[item];
+      const stock = value["stock"] ?? 0;
+      const price = value["price"] ?? 0;
 
-      table += `<tr><td>${item}</td><td>${value}</td></tr>`;
+      table += `<tr><td>${item}</td><td>${stock}</td><td>${price}</td></tr>`;
     }
 
     return table;

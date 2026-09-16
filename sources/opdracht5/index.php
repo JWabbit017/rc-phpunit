@@ -20,18 +20,19 @@
         <table>
 
         </table>
-        <select>
-          <option>all</option>
-          <option>fruta</option>
-          <option>verdura</option>
-        </select>
+        <input type="text" name="filter" id="filter">
+        <div>
+          <label for="instock">Surtir:</label>
+          <input type="checkbox" name="instock" id="instock">
+        </div>
+        <button>OK</button>
       </main>
       <footer>
           <h3>d`Bartello Cultivar</h3>
           <div>
             <span>Поо 28</span>
             <span>33509 Póo, Asturias</span>
-            <span>Tel: +31 0705119335</span>
+            <span>+31 0705119335</span>
           </div>
       </footer>
     </div>

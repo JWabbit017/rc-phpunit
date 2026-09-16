@@ -11,11 +11,11 @@ use Source\SlotMachine;
 
 class SlotMachineTest extends TestCase
 {
-  protected ReflectionClass $reflection;
+  protected static ReflectionClass $reflection;
 
-  public function setUp(): void
+  public static function setUpBeforeClass(): void
   {
-    $this->reflection = new ReflectionClass(SlotMachine::class);
+    static::$reflection = new ReflectionClass(SlotMachine::class);
   }
 
   // De bonus op deze manier uitvoeren met private wrapper methods is netjes maar niet verplicht
@@ -23,7 +23,7 @@ class SlotMachineTest extends TestCase
 
   private function getMethod(string $name): ReflectionMethod
   {
-    return $this->reflection->getMethod($name);
+    return static::$reflection->getMethod($name);
   }
 
   private function call(string $name, array $args = []): mixed
