@@ -110,13 +110,7 @@ class SlotMachine
 
   protected static function getWinnings(string $row): array
   {
-    // Current winnings logic:
-    // - 2 of the same symbol -> add value of both to winnings, winnings multiplied by two
-    // - 3 of the same symbol -> add value of all 3 to winnings, winnings multiplied by three
-    // - 4 of the same symbol -> add value of all 4 to winnings, winnings multiplied by four
-    // - Combo sequence -> value of string in static::$combos added to winnings
-
-    if (isset(static::COMBOS[$row]))
+    if (array_key_exists($row, static::COMBOS))
     {
       return static::COMBOS[$row];
     }
@@ -153,6 +147,9 @@ class SlotMachine
     return $rows[$middle];
   }
 
+  /**
+   * @codeCoverageIgnore
+   */
   protected static function printResult(string $row, array $winnings): void
   {
     echo "LET'S GO GAMBLING!\n\n";
