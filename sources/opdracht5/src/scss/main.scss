@@ -54,11 +54,12 @@ body {
       text-align: center;
       display: flex;
       flex-direction: column;
-      justify-content:flex-start;
+      justify-content:space-between;
 
       table {
         align-self: center;
         border-radius:5px;
+        height:50dvh;
       }
 
       table, th, td {

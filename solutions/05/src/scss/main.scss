@@ -1,0 +1,100 @@
+@use 'colours';
+
+body {
+  font-family: 'Lucida Sans', Arial, Helvetica;
+  font-size: 22px;
+  color: colours.$accent;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  #container {
+    margin: 0 auto;
+    background-color: whitesmoke;
+    height:100dvh;
+    width: 80dvw;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: space-between;
+
+    header, footer {
+      background-color: colours.$highlight;
+      padding: 1vw;
+      color: whitesmoke;
+
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+
+      h2, h3, p {
+        font-family: "Imperial Script", Arial;
+        margin: 5px;
+      }
+
+      &>* {
+        align-self:center;
+      }
+    }
+
+    header {
+      border-bottom: 2px solid colours.$accent;
+      height:10vh;
+      flex-direction: column;
+    }
+
+    main {
+      width: 70vw;
+      height:80vh;
+      margin: 0 auto;
+      align-self: center;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content:space-between;
+
+      table {
+        align-self: center;
+        border-radius:5px;
+        height:50dvh;
+      }
+
+      table, th, td {
+        border: 1px solid colours.$accent;
+        border-collapse:collapse;
+      }
+
+      th, td {
+        padding: 5px;
+      }
+
+      th {
+        background-color: rgb(200,200,200);
+      }
+
+      #filter, button, div {
+        width: 10vw;
+        align-self: center;
+      }
+
+      div {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    footer {
+      border-top: 2px solid colours.$accent;
+      height:2.5vh;
+      flex-direction: row;
+    }
+  }
+
+  .subtext {
+    font-size: 0.8em;
+  }
+}

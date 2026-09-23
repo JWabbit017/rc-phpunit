@@ -1,0 +1,13 @@
+{
+    "name": "user/opdracht5",
+    "require-dev": {
+        "phpunit/phpunit": "13.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Source\\": "src/php/",
+            "Tests\\": "tests/"
+        }
+    },
+    "require": {}
+}

@@ -1,0 +1,9 @@
+{
+  "manzana": {"stock": 38, "price": 0.6, "type": "fruit"},
+  "pepino": {"stock": 53, "price": 1.05, "type": "vegetable"},
+  "lechuga": {"stock": 0, "price": 0.83, "type": "vegetable"},
+  "naranja": {"stock": 0, "price": 0.55, "type": "fruit"},
+  "tomate": {"stock": 63, "price": 0.37, "type": "fruit"},
+  "ajo": {"stock": 90, "price": 0.32, "type": "vegetable"},
+  "cebolla": {"stock": 86, "price": 0.75, "type": "vegetable"}
+}

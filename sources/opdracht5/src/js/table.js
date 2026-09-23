@@ -22,7 +22,7 @@ export class Table {
 
   async setData(filter = "", instock = "") {
     // Note: instock is a filter to only return an item if we have more than 0 supply
-    const body = {"filter": filter, "instock": instock === "on"};
+    const body = JSON.stringify({"filter": filter, "instock": instock === "on"});
     
     const response = await fetch('./src/php/inventory_api.php', {"method": "POST", "body": body});
 
